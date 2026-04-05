@@ -1,0 +1,36 @@
+{
+  "name": "api-automation-framework",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Reusable Node.js API automation framework using Cucumber, Axios, and Allure.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "test": "TARGET_ENV=test npx cucumber-js",
+    "test:dev": "TARGET_ENV=dev npx cucumber-js",
+    "test:test": "TARGET_ENV=test npx cucumber-js",
+    "test:stage": "TARGET_ENV=stage npx cucumber-js",
+    "test:prod-safe": "TARGET_ENV=prod npx cucumber-js --tags '@prod-safe'",
+    "smoke": "TARGET_ENV=test npx cucumber-js --tags '@smoke'",
+    "regression": "TARGET_ENV=test npx cucumber-js --tags '@regression'",
+    "workflow": "TARGET_ENV=test npx cucumber-js --tags '@workflow'",
+    "allure:generate": "npx allure generate allure-results --clean -o allure-report",
+    "allure:open": "npx allure open allure-report",
+    "lint": "npx eslint src"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "axios": "^1.6.0",
+    "allure-cucumberjs": "^3.6.0",
+    "chai": "^4.5.0",
+    "dotenv": "^16.3.1",
+    "joi": "^17.13.3"
+  },
+  "devDependencies": {
+    "allure-commandline": "^2.38.1",
+    "eslint": "^8.56.0"
+  }
+}
