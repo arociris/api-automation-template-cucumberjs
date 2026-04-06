@@ -1,5 +1,6 @@
 const Joi = require("joi");
 
+// Schema for normalized login/profile response used in steps.
 const loginResponseSchema = Joi.object({
   status: Joi.number().required(),
   token: Joi.string().min(10).required(),

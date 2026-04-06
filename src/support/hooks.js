@@ -4,14 +4,16 @@ const {
   setDefaultTimeout,
   setWorldConstructor
 } = require("@cucumber/cucumber");
-const { CustomWorld } = require("../context/world");
+const { CustomWorld } = require("./world");
 const { assertProdSafe, getEnvironmentName } = require("../config/config");
 const { createLogger } = require("../utils/logger");
 
 const logger = createLogger("hooks");
+// Default step timeout for all scenarios.
 setDefaultTimeout(60 * 1000);
 setWorldConstructor(CustomWorld);
 
+// Scenario setup.
 Before(function (scenario) {
   const env = getEnvironmentName();
   logger.info(`Starting scenario: ${scenario.pickle.name} [env=${env}]`);
@@ -22,6 +24,7 @@ Before(function (scenario) {
   }
 });
 
+// Scenario teardown and final attachments.
 After(function (scenario) {
   const status = scenario.result?.status || "UNKNOWN";
   const scenarioName = scenario.pickle?.name || "unknown scenario";

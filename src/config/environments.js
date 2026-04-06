@@ -1,3 +1,5 @@
+// Central environment matrix for base URLs, default credentials, and user personas.
+// User personas support auth flows like `default` and `admin`.
 const environments = {
   dev: {
     name: "dev",

@@ -1,6 +1,9 @@
 const { createLogger } = require("./logger");
 const logger = createLogger("retry");
 
+/**
+ * Generic retry wrapper for transient API failures.
+ */
 async function retry(fn, options = {}) {
   const {
     retries = 2,

@@ -1,5 +1,6 @@
 const Joi = require("joi");
 
+// Schema for user creation response contract.
 const createUserResponseSchema = Joi.object({
   status: Joi.number().required(),
   data: Joi.object({

@@ -1,3 +1,4 @@
+// Small logger utility to keep logs consistent across modules.
 function createLogger(component) {
   return {
     info: (...args) => console.log(`[${component}]`, ...args),

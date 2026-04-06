@@ -1,10 +1,12 @@
 const Joi = require("joi");
 
+// Shared product shape inside cart responses.
 const cartProductSchema = Joi.object({
   id: Joi.number().integer().required(),
   quantity: Joi.number().integer().required()
 });
 
+// Response schema for cart creation endpoint.
 const createOrderResponseSchema = Joi.object({
   status: Joi.number().required(),
   data: Joi.object({
@@ -15,6 +17,7 @@ const createOrderResponseSchema = Joi.object({
   }).required()
 });
 
+// Response schema for single cart lookup.
 const getOrderResponseSchema = Joi.object({
   status: Joi.number().required(),
   data: Joi.object({
@@ -24,6 +27,7 @@ const getOrderResponseSchema = Joi.object({
   }).required()
 });
 
+// Response schema for carts-by-user endpoint.
 const userCartListResponseSchema = Joi.object({
   status: Joi.number().required(),
   data: Joi.object({

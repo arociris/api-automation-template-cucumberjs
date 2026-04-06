@@ -6,27 +6,21 @@ Production-ready API automation framework built in vanilla Node.js JavaScript fo
 
 - `src/apis`: domain APIs (`auth`, `users`, `orders`) exposed as a reusable module, using direct `axios.get/post/...` calls.
 - `src/config`: environment-aware config (`dev`, `test`, `stage`, `prod`) with prod guardrails.
-- `src/context`: custom Cucumber World for scenario context/state sharing.
-- `src/hooks`: setup/teardown, prod safety checks, and response attachments.
+- `src/support`: Cucumber World + hooks (scenario state, setup/teardown, attachments).
 - `src/steps`: thin workflow step definitions that call reusable API modules.
 - `src/features`: business-readable Gherkin workflows.
-- `src/utils`: retry helper, logger, chai-based validation/assertions, data generation.
-- `src/schemas`: Joi-based response schemas for API contract validation.
-- `src/examples`: sample API reuse from UI automation tests.
+- `src/utils`: retry helper, logger, chai-based validation/assertions, schema validation, and data generation.
+- `examples`: sample API reuse from UI automation tests.
 
 ## Folder Structure
 
 - `src/config`
 - `src/apis`
+- `src/support`
 - `src/utils`
-- `src/assertions`
-- `src/context`
-- `src/hooks`
 - `src/features`
 - `src/steps`
-- `src/data`
-- `src/schemas`
-- `src/examples`
+- `examples`
 - `scripts`
 - `allure-results`
 - `README.md`
@@ -98,7 +92,7 @@ npm run allure:open
 
 ## Joi Schema Validation
 
-- Schema files live in `src/schemas`.
+- Schema files live in `src/utils/schemas`.
 - Step definitions call `validateSchema(schema, payload, label)` from `src/utils/schemaValidation.js`.
 - Add schema checks for any new endpoint response to keep contracts explicit and readable.
 
@@ -128,7 +122,7 @@ async function setupForUi() {
 }
 ```
 
-Concrete sample: `src/examples/uiApiReuseExample.js`.
+Concrete sample: `examples/uiApiReuseExample.js`.
 
 ## Best Practices
 

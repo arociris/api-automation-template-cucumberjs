@@ -1,14 +1,14 @@
 const { When, Then } = require("@cucumber/cucumber");
-const { expectEqual, expectDefined } = require("../assertions/assertions");
+const { expectEqual, expectDefined, expectTrue } = require("../utils/assertions");
 const { generateUserData, generateOrderPayload } = require("../utils/dataGenerator");
 const { assertStatus } = require("../utils/validation");
 const { validateSchema } = require("../utils/schemaValidation");
-const { createUserResponseSchema } = require("../schemas/userSchemas");
+const { createUserResponseSchema } = require("../utils/schemas/userSchemas");
 const {
   createOrderResponseSchema,
   getOrderResponseSchema,
   userCartListResponseSchema
-} = require("../schemas/orderSchemas");
+} = require("../utils/schemas/orderSchemas");
 
 When("I create a new customer profile", async function () {
   const userPayload = generateUserData();
@@ -54,7 +54,7 @@ Then("the cart should be created successfully", async function () {
   expectDefined(createdCart, "Created cart details must be available.");
   assertStatus(createdCart, 201);
   expectEqual(createdCart.data.userId, this.get("authUserId"), "Cart user relationship should be correct.");
-  expectEqual(Array.isArray(createdCart.data.products), true, "Created cart should include products.");
+  expectTrue(Array.isArray(createdCart.data.products), "Created cart should include products.");
 
   this.attach(JSON.stringify(createdCart.data, null, 2), "application/json");
 });
@@ -62,8 +62,8 @@ Then("the cart should be created successfully", async function () {
 Then("the cart total should be correct", async function () {
   const orderDetails = this.get("orderDetails");
   expectDefined(orderDetails, "Cart details must be loaded before checking total.");
-  expectEqual(Array.isArray(orderDetails.data.products), true, "Cart should contain products.");
-  expectEqual(orderDetails.data.total > 0, true, "Cart total should be a positive value.");
+  expectTrue(Array.isArray(orderDetails.data.products), "Cart should contain products.");
+  expectTrue(orderDetails.data.total > 0, "Cart total should be a positive value.");
 });
 
 Then("I should be able to fetch the created cart by id", async function () {
@@ -91,7 +91,7 @@ Then("I should be able to fetch the created cart by id", async function () {
     const userCartsResult = await this.api.orders.getOrdersForUser(authUserId, { token: authToken });
     validateSchema(userCartListResponseSchema, userCartsResult, "User cart list response");
     assertStatus(userCartsResult, 200);
-    expectEqual(Array.isArray(userCartsResult.data.carts), true, "User carts response should include carts.");
+    expectTrue(Array.isArray(userCartsResult.data.carts), "User carts response should include carts.");
     expectEqual(typeof userCartsResult.data.total, "number", "User carts total should be a number.");
     this.set("fetchedOrder", userCartsResult);
     this.attachLastResponse(userCartsResult);

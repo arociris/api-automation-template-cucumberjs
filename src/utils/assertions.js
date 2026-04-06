@@ -1,5 +1,8 @@
 const { expect } = require("chai");
 
+/**
+ * Common Chai wrappers to keep assertions readable in steps/tests.
+ */
 function expectEqual(actual, expected, message) {
   expect(actual, message).to.equal(expected);
 }

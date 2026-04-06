@@ -1,5 +1,9 @@
-const { authApi, usersApi, ordersApi } = require("../apis");
+const { authApi, usersApi, ordersApi } = require("../src/apis");
 
+/**
+ * Example helper that a UI suite can call for test setup.
+ * It authenticates, creates a user, then creates an order/cart.
+ */
 async function runUiAutomationSetup() {
   const authResponse = await authApi.login();
   const token = authResponse.token;

@@ -1,7 +1,4 @@
 Feature: Order workflow automation
-  In order to validate the full API business workflow
-  As a product delivery team
-  I want to run login, customer creation, order creation, and status validation in a single scenario
 
   @workflow @regression @smoke @prod-safe
   Scenario: Customer creates a profile and creates a cart for the authenticated account

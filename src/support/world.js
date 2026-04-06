@@ -24,6 +24,24 @@ class CustomWorld {
   attachLastResponse(response) {
     this.lastResponse = response;
   }
+
+  /**
+   * Saves standard authentication values for later steps.
+   */
+  setAuthenticatedUser(authResult) {
+    this.set("authToken", authResult.token);
+    this.set("authUserId", authResult.data?.id);
+    this.set("authUserType", authResult.userType || "default");
+  }
+
+  /**
+   * Stores auth context and adds standard debugging attachments.
+   */
+  saveAuthenticatedSession(authResult) {
+    this.setAuthenticatedUser(authResult);
+    this.attachLastResponse(authResult);
+    this.attach(`Authenticated as '${authResult.userType}' user in ${this.env} environment`);
+  }
 }
 
 module.exports = {
